@@ -2,20 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Feather, HeartHandshake, Lock, PenLine, RotateCcw, Sparkles, Sun } from "lucide-react";
+import { Feather, HeartHandshake, Lock, PenLine, Quote, RotateCcw, ScanHeart, Sparkles, Sun } from "lucide-react";
 import { WhatsAppIcon } from "./Icones";
 import { getProfissional } from "@/data/equipe";
 import { linkWhatsApp } from "@/lib/site";
-import type { RespostaEscuta } from "@/lib/escuta";
+import { FRASES_RAPIDAS, type RespostaEscuta } from "@/lib/escuta";
 
-const CHIPS = [
-  "Sinto ansiedade, peito apertado e tensão no corpo",
-  "Estou exausto(a), sem energia e sobrecarregado(a)",
-  "Dificuldades nos relacionamentos ou em família",
-  "Procrastinação, bloqueios e autossabotagem",
-  "Estou vivendo a maternidade / gestação / puerpério",
-  "Como funciona a Psicoterapia Corporal Neoreichiana?",
-];
 
 const MAX = 2000;
 
@@ -102,10 +94,10 @@ export default function EspacoEscuta() {
 
           <div className="rounded-[1.6rem] border border-bege-escuro px-5 pt-8 pb-6 sm:px-10 sm:pt-10">
             <p className="flex items-center gap-2 text-sm font-medium text-argila">
-              <PenLine className="h-4 w-4" /> Comece por um destes temas, ou escreva livremente:
+              <PenLine className="h-4 w-4" /> Escolha a frase que mais combina com você e complemente com suas palavras:
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {CHIPS.map((chip) => {
+              {FRASES_RAPIDAS.map(({ texto: chip }) => {
                 const usado = relato.includes(chip);
                 return (
                   <button
@@ -181,13 +173,36 @@ export default function EspacoEscuta() {
               SEU ACOLHIMENTO · {resposta.tema.toUpperCase()}
             </p>
 
-            <div className="grid items-start gap-6 lg:grid-cols-2">
-              <article className="animate-surgir rounded-[2rem] bg-areia p-8 sm:p-10">
+            <div className="grid gap-6 lg:grid-cols-2">
+              <article className="flex animate-surgir flex-col rounded-[2rem] bg-areia p-8 sm:p-10">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-bege text-argila">
                   <HeartHandshake className="h-5 w-5" />
                 </span>
                 <h3 className="mt-5 font-serif text-3xl font-semibold text-terra">Leitura do seu momento</h3>
                 <p className="mt-4 text-[17px] leading-relaxed whitespace-pre-line text-texto/90">{resposta.leituraMomento}</p>
+
+                <div className="mt-auto pt-7">
+                  {resposta.sinaisCorpo.length > 0 && (
+                    <div className="rounded-2xl border border-bege-escuro bg-bege/50 p-5">
+                      <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-argila">
+                        <ScanHeart className="h-4 w-4" /> O QUE OBSERVAR NO SEU CORPO
+                      </p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {resposta.sinaisCorpo.map((s) => (
+                          <li key={s} className="rounded-full bg-areia px-3 py-1.5 text-sm text-terra">
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {resposta.afirmacao && (
+                    <blockquote className="mt-4 flex gap-3 rounded-2xl bg-terra p-5 font-serif text-xl leading-snug text-areia italic">
+                      <Quote className="h-5 w-5 shrink-0 text-[#e7c2a4]" />
+                      {resposta.afirmacao}
+                    </blockquote>
+                  )}
+                </div>
               </article>
 
               <article className="animate-surgir rounded-[2rem] bg-bege p-8 [animation-delay:200ms] sm:p-10">

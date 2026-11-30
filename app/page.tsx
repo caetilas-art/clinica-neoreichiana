@@ -7,10 +7,12 @@ import Equipe from "@/components/Equipe";
 import Contato from "@/components/Contato";
 import Rodape from "@/components/Rodape";
 import WhatsAppFlutuante from "@/components/WhatsAppFlutuante";
+import SchemaLocal from "@/components/SchemaLocal";
 
 export default function Home() {
   return (
     <>
+      <SchemaLocal />
       <Navbar />
       <main>
         <Hero />

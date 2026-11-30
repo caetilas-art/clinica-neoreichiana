@@ -22,7 +22,16 @@ O relato não é armazenado.
 
 ## Onde editar
 
-- Equipe (nomes, bios, filtros, indicação): `data/equipe.ts`
-- WhatsApp, Instagram, endereço e menu: `lib/site.ts`
+- Equipe (nomes, bios, foco de cada profissional usado na triagem): `data/equipe.ts`
+- Técnicas das abordagens (vídeos e textos) e modalidades de atendimento: `data/praticas.ts`
+- WhatsApp, telefone fixo, horários, Instagram, endereço e menu: `lib/site.ts`
+- Dados de SEO local (JSON-LD `MedicalClinic`): `components/SchemaLocal.tsx`
 - Respostas do motor local: `lib/escuta.ts`
 - Imagens tratadas: `public/images/`
+
+## Vídeos das práticas
+
+Cada técnica da seção "Abordagem" mostra um vídeo livre de direitos do Pexels (os IDs estão em `data/praticas.ts`).
+O player tenta primeiro um arquivo local em `public/videos/<arquivoLocal>` e depois o link do Pexels; se nenhum
+carregar, mostra uma animação de respiração guiada. Para carregar mais rápido e não depender do Pexels, baixe os
+vídeos e salve com os nomes de `arquivoLocal` (por exemplo `public/videos/respiracao.mp4`).

@@ -11,6 +11,8 @@ export type Profissional = {
   formacao: string[];
   atuacao: string[];
   especialidades: string[];
+  /** demanda principal usada na triagem do Espaço de Escuta */
+  foco: string;
   publicos: Publico[];
   modalidade: string;
 };
@@ -38,7 +40,8 @@ export const equipe: Profissional[] = [
       "Supervisora clínica para psicólogos e terapeutas",
       "Projeto de Vida – Escola Vivenda (adolescentes do Ensino Médio)",
     ],
-    especialidades: ["Regulação emocional", "Adolescentes", "Grupos terapêuticos", "Supervisão clínica"],
+    especialidades: ["Padrões da história de vida", "Grupos permanentes", "Regulação emocional", "Supervisão clínica"],
+    foco: "Compreender padrões da própria história em terapia individual ou nos grupos permanentes",
     publicos: ["adultos", "adolescentes", "grupos"],
     modalidade: "Presencial e Online",
   },
@@ -58,7 +61,8 @@ export const equipe: Profissional[] = [
       "Projeto Travessias – grupos para adolescentes",
       "Desenvolvimento humano: identidade, vínculos e pertencimento",
     ],
-    especialidades: ["Adolescentes", "Identidade e autoestima", "Vínculos", "Projeto Travessias"],
+    especialidades: ["Adolescência", "Fases de transição", "Desenvolvimento humano", "Projeto Travessias"],
+    foco: "Fases de transição, adolescência, identidade e desenvolvimento humano",
     publicos: ["adultos", "adolescentes", "grupos"],
     modalidade: "Presencial e Online",
   },
@@ -78,7 +82,8 @@ export const equipe: Profissional[] = [
       "Acolhimento especializado para mulheres: gestação, puerpério e aleitamento materno",
       "Liberação de bloqueios e fortalecimento da força interna",
     ],
-    especialidades: ["Gestação e puerpério", "Mulheres", "Idosos", "Liberação de bloqueios"],
+    especialidades: ["Gestação e puerpério", "Maternidade", "Fase madura e idosos", "Liberação de bloqueios"],
+    foco: "Maternidade, gestação, puerpério, aleitamento e a fase madura da vida",
     publicos: ["adultos", "grupos"],
     modalidade: "Presencial e Online",
   },
@@ -99,7 +104,8 @@ export const equipe: Profissional[] = [
       "Terapia familiar: compreensão das dinâmicas e relações",
       "Foco em autoconhecimento, regulação emocional e relações mais saudáveis",
     ],
-    especialidades: ["Terapia de casal", "Terapia familiar", "Relacionamentos", "Análise Reichiana"],
+    especialidades: ["Terapia de casal", "Terapia familiar", "Relacionamentos", "Comunicação"],
+    foco: "Relacionamentos, casal, família e comunicação",
     publicos: ["adultos", "casais-familia"],
     modalidade: "Presencial e Online",
   },
@@ -118,7 +124,8 @@ export const equipe: Profissional[] = [
       "Atendimento individual para adultos (presencial e online)",
       "Facilitadora do Grupo de Movimento: vivência e expressão corporal",
     ],
-    especialidades: ["Ansiedade", "Bioenergética", "TCC", "Grupo de Movimento"],
+    especialidades: ["Movimento corporal", "Expressão", "Liberação de tensões", "Bioenergética e TCC"],
+    foco: "Liberar tensões através do movimento corporal e da expressão",
     publicos: ["adultos", "grupos"],
     modalidade: "Presencial e Online",
   },
@@ -145,7 +152,8 @@ export const equipe: Profissional[] = [
       "Facilitadora de grupo de estudos e supervisora clínica",
       "Constelação Sistêmica Familiar",
     ],
-    especialidades: ["Movimento e expressão", "Memória somática", "Constelação familiar", "Supervisão"],
+    especialidades: ["Memórias emocionais no corpo", "Memória somática", "Constelação familiar", "Questões sistêmicas"],
+    foco: "Memórias emocionais guardadas no corpo e questões sistêmicas ou familiares",
     publicos: ["adultos", "adolescentes", "grupos"],
     modalidade: "Presencial e Online",
   },
@@ -170,7 +178,8 @@ export const equipe: Profissional[] = [
       "Acompanhamento terapêutico para sustentar mudanças",
       "Regulação emocional e compreensão de padrões repetitivos",
     ],
-    especialidades: ["Procrastinação", "Autossabotagem", "Ansiedade", "Terapia breve"],
+    especialidades: ["Ansiedade", "Procrastinação", "Autossabotagem", "Terapia breve"],
+    foco: "Ansiedade, procrastinação, bloqueios e autossabotagem",
     publicos: ["adultos"],
     modalidade: "Presencial e Online",
   },
@@ -189,7 +198,8 @@ export const equipe: Profissional[] = [
       "Despertar da energia vital",
       "Enraizamento, acolhimento e expansão do sentir",
     ],
-    especialidades: ["Cansaço e esgotamento", "Energia vital", "Enraizamento", "Bioenergética"],
+    especialidades: ["Presença", "Corpo, emoção e consciência", "Energia vital", "Enraizamento"],
+    foco: "Integrar corpo, emoção e consciência para viver com mais presença e vitalidade",
     publicos: ["adultos"],
     modalidade: "Presencial e Online",
   },

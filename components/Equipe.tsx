@@ -1,30 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, GraduationCap, Monitor, Quote, X } from "lucide-react";
 import { WhatsAppIcon } from "./Icones";
 import Reveal from "./Reveal";
-import { equipe, type Profissional, type Publico } from "@/data/equipe";
+import { equipe, type Profissional } from "@/data/equipe";
 import { linkWhatsApp } from "@/lib/site";
 
-const FILTROS: { id: "todos" | Publico; label: string }[] = [
-  { id: "todos", label: "Todos" },
-  { id: "adultos", label: "Adultos" },
-  { id: "adolescentes", label: "Adolescentes" },
-  { id: "casais-familia", label: "Casais e Família" },
-  { id: "grupos", label: "Grupos" },
-];
-
 export default function Equipe() {
-  const [filtro, setFiltro] = useState<(typeof FILTROS)[number]["id"]>("todos");
   const [aberto, setAberto] = useState<Profissional | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  const lista = useMemo(
-    () => (filtro === "todos" ? equipe : equipe.filter((p) => p.publicos.includes(filtro))),
-    [filtro],
-  );
 
   useEffect(() => {
     const d = dialogRef.current;
@@ -36,8 +22,8 @@ export default function Equipe() {
   return (
     <section id="equipe" className="py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <div>
             <p className="text-xs font-semibold tracking-[0.3em] text-argila">NOSSA EQUIPE</p>
             <h2 className="mt-4 font-serif text-4xl leading-tight font-medium text-terra sm:text-5xl">
               Conheça quem faz parte <em className="text-argila">da clínica.</em>
@@ -47,28 +33,12 @@ export default function Equipe() {
               corporal.
             </p>
           </div>
-
-          <div role="group" aria-label="Filtrar por público" className="flex flex-wrap gap-2">
-            {FILTROS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setFiltro(f.id)}
-                aria-pressed={filtro === f.id}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
-                  filtro === f.id ? "bg-terra text-areia shadow-md" : "bg-bege text-terra hover:bg-bege-escuro"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
         </Reveal>
 
         <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {lista.map((p, i) => (
-            <li key={`${filtro}-${p.id}`} className="animate-surgir" style={{ animationDelay: `${i * 70}ms` }}>
-              <button type="button" onClick={() => setAberto(p)} className="group block w-full text-left">
+          {equipe.map((p, i) => (
+            <li key={p.id} className="animate-surgir" style={{ animationDelay: `${i * 70}ms` }}>
+              <button type="button" onClick={() => setAberto(p)} className="group block w-full cursor-pointer text-left">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-t-[7rem] rounded-b-[2rem] bg-bege">
                   <Image
                     src={p.foto}
