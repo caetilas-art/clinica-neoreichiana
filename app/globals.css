@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-areia: #faf7f2;
+  --color-bege: #f2ece4;
+  --color-bege-escuro: #e6dccf;
+  --color-terra: #4a3525;
+  --color-argila: #8c5a3c;
+  --color-argila-escura: #70462d;
+  --color-texto: #3d352e;
+  --color-musgo: #6f7a5a;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --animate-surgir: surgir 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-flutuar: flutuar 6s ease-in-out infinite;
+  --animate-respirar: respirar 8s ease-in-out infinite;
+
+  @keyframes surgir {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes respirar {
+    0%, 100% { transform: scale(0.92); opacity: 0.55; }
+    50% { transform: scale(1.06); opacity: 0.9; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--color-areia);
+  color: var(--color-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #8c5a3c33;
+}
+
+/* revelação ao rolar */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* papel de caderno */
+.caderno {
+  background-color: #fffdf9;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #e9dfd2 35px, #e9dfd2 36px);
+}
+
+.grao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
