@@ -59,34 +59,35 @@ export default function Hero() {
         </div>
 
         {/* galeria */}
-        <div className="relative mx-auto w-full max-w-[560px] animate-surgir [animation-delay:150ms]">
-          <div className="grid grid-cols-[1.25fr_1fr] gap-4">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] shadow-[0_30px_60px_-25px_#4a352566]">
+        <div className="mx-auto w-full max-w-[560px] animate-surgir [animation-delay:150ms]">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="relative aspect-square overflow-hidden rounded-2xl shadow-[0_25px_50px_-25px_#4a352566]">
               <Image
                 src="/images/consultorio.jpg"
-                alt="Poltrona acolhedora ao lado da janela no consultório da Clínica Neoreichiana"
+                alt="Poltrona acolhedora ao lado da janela no consultório da Clínica Neoreichiana em Franca/SP"
                 fill
                 priority
-                sizes="(max-width: 1024px) 55vw, 320px"
+                sizes="(max-width: 640px) 50vw, 280px"
                 className="object-cover transition-transform duration-[1.5s] hover:scale-105"
               />
             </div>
-            <div className="mt-16 flex flex-col gap-4">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[2.5rem] rounded-tr-[6rem] shadow-[0_30px_60px_-25px_#4a352566]">
-                <Image
-                  src="/images/consultorio-02.jpg"
-                  alt="Sala de atendimento com tapete, poltronas e banco de Bioenergética"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 45vw, 260px"
-                  className="object-cover transition-transform duration-[1.5s] hover:scale-105"
-                />
-              </div>
-              <p className="px-2 font-serif text-lg italic leading-snug text-terra/80">“O corpo também fala. E merece ser escutado.”</p>
+            <div className="relative aspect-square overflow-hidden rounded-2xl shadow-[0_25px_50px_-25px_#4a352566]">
+              <Image
+                src="/images/consultorio-02.jpg"
+                alt="Sala de atendimento com tapete, poltronas e banco de Bioenergética"
+                fill
+                priority
+                sizes="(max-width: 640px) 50vw, 280px"
+                className="object-cover transition-transform duration-[1.5s] hover:scale-105"
+              />
             </div>
           </div>
 
-          <div className="absolute -bottom-6 left-2 flex max-w-[260px] animate-flutuar items-center gap-4 rounded-3xl border border-bege-escuro bg-areia/95 p-4 pr-6 shadow-xl backdrop-blur sm:left-[-1.5rem]">
+          <p className="mt-6 text-center font-serif text-2xl leading-snug text-terra italic sm:text-[1.7rem]">
+            “O corpo também fala. E merece ser escutado.”
+          </p>
+
+          <div className="mx-auto mt-6 flex w-full max-w-sm items-center gap-4 rounded-3xl border border-bege-escuro bg-areia/95 p-4 pr-6 shadow-[0_20px_40px_-25px_#4a352580]">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-terra font-serif text-xl font-semibold text-areia">
               1994
             </span>
