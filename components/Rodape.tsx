@@ -1,6 +1,7 @@
+import { Phone } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "./Icones";
 import Logo from "./Logo";
-import { ENDERECO, INSTAGRAM_URL, NAV, WHATSAPP_EXIBICAO, linkWhatsApp } from "@/lib/site";
+import { ENDERECO, INSTAGRAM_URL, NAV, TELEFONE_FIXO, TELEFONE_FIXO_LINK, WHATSAPP_EXIBICAO, linkWhatsApp } from "@/lib/site";
 
 export default function Rodape() {
   return (
@@ -30,7 +31,12 @@ export default function Rodape() {
           <ul className="mt-4 space-y-3 text-bege/85">
             <li>
               <a href={linkWhatsApp()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-areia">
-                <WhatsAppIcon className="h-4 w-4" /> {WHATSAPP_EXIBICAO}
+                <WhatsAppIcon className="h-4 w-4" /> {WHATSAPP_EXIBICAO} <span className="text-xs text-bege/55">(WhatsApp)</span>
+              </a>
+            </li>
+            <li>
+              <a href={TELEFONE_FIXO_LINK} className="flex items-center gap-2 hover:text-areia">
+                <Phone className="h-4 w-4" /> {TELEFONE_FIXO} <span className="text-xs text-bege/55">(fixo)</span>
               </a>
             </li>
             <li>
@@ -42,6 +48,11 @@ export default function Rodape() {
               {ENDERECO.linha1}
               <br />
               {ENDERECO.linha2}
+            </li>
+            <li className="text-sm leading-relaxed text-bege/70">
+              <span className="font-semibold text-bege/85">Presencial:</span> seg. a sex., 08h às 19h
+              <br />
+              <span className="font-semibold text-bege/85">Online:</span> Brasil e exterior
             </li>
           </ul>
         </div>

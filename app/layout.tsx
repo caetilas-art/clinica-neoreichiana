@@ -19,7 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Clínica Neoreichiana · Psicoterapia Corporal em Franca/SP e Online",
   description:
-    "Desde 1994 cuidando do ser humano em sua totalidade. Psicoterapia Corporal Neoreichiana para adultos, adolescentes, casais, famílias e idosos. Atendimento presencial em Franca/SP e online.",
+    "Desde 1994 cuidando do ser humano em sua totalidade. Psicoterapia Corporal Neoreichiana em Franca/SP para adultos, adolescentes, casais, famílias e idosos. Presencial de segunda a sexta, das 8h às 19h, e online para todo o Brasil. Tel. (16) 3724-1233 · WhatsApp (16) 98855-6576.",
   keywords: [
     "psicoterapia corporal",
     "neoreichiana",
@@ -28,6 +28,8 @@ export const metadata: Metadata = {
     "biossíntese",
     "terapia de casal Franca",
     "terapia online",
+    "psicoterapia corporal Franca SP",
+    "clínica de psicologia Franca",
   ],
   icons: { icon: "/images/logo-simbolo.png" },
   openGraph: {

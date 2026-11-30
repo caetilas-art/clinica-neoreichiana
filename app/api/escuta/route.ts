@@ -22,7 +22,12 @@ function validar(dados: unknown): RespostaIA | null {
   ) {
     return null;
   }
-  return { ...d, tema: d.tema || "Acolhimento" };
+  return {
+    ...d,
+    tema: d.tema || "Acolhimento",
+    sinaisCorpo: Array.isArray(d.sinaisCorpo) ? d.sinaisCorpo.slice(0, 4) : [],
+    afirmacao: typeof d.afirmacao === "string" ? d.afirmacao : "",
+  };
 }
 
 async function comClaude(relato: string): Promise<RespostaIA | null> {
