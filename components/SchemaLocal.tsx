@@ -1,5 +1,5 @@
 import { equipe } from "@/data/equipe";
-import { INSTAGRAM_URL } from "@/lib/site";
+import { INSTAGRAM_URL, SITE_URL } from "@/lib/site";
 
 /** Dados estruturados de SEO local (MedicalClinic / LocalBusiness) */
 export default function SchemaLocal() {
@@ -11,8 +11,9 @@ export default function SchemaLocal() {
     description:
       "Psicoterapia Corporal Neoreichiana em Franca/SP e online desde 1994. Atendimento para adultos, adolescentes, casais, famílias e idosos, além de grupos terapêuticos e grupos de movimento.",
     foundingDate: "1994",
-    image: "/images/consultorio.jpg",
-    logo: "/images/logo-simbolo.png",
+    url: SITE_URL,
+    image: [`${SITE_URL}/images/og-logo.png`, `${SITE_URL}/images/consultorio.jpg`],
+    logo: `${SITE_URL}/images/logo-hd.png`,
     telephone: "+55-16-3724-1233",
     contactPoint: [
       { "@type": "ContactPoint", telephone: "+55-16-3724-1233", contactType: "customer service", areaServed: "BR", availableLanguage: "Portuguese" },
