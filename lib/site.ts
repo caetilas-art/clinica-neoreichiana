@@ -1,3 +1,4 @@
+export const SITE_URL = "https://clinicaneoreichiana.realliving.website";
 export const WHATSAPP_NUMERO = "5516988556576";
 export const WHATSAPP_EXIBICAO = "(16) 98855-6576";
 export const TELEFONE_FIXO = "(16) 3724-1233";
