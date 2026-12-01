@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { getProfissional } from "@/data/equipe";
+import { ipDaRequisicao, verificarLimite } from "@/lib/limite";
 import { analisarLocal, instrucoesSistema, SCHEMA_RESPOSTA, type RespostaEscuta } from "@/lib/escuta";
 
 export const runtime = "nodejs";
@@ -73,6 +74,14 @@ async function comGemini(relato: string): Promise<RespostaIA | null> {
 }
 
 export async function POST(req: Request) {
+  const espera = verificarLimite(ipDaRequisicao(req));
+  if (espera > 0) {
+    return NextResponse.json(
+      { erro: "Você enviou muitas mensagens seguidas. Respire um pouco e tente de novo em instantes." },
+      { status: 429, headers: { "Retry-After": String(espera) } },
+    );
+  }
+
   let relato = "";
   try {
     const body = await req.json();

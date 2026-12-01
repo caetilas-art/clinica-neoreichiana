@@ -17,6 +17,7 @@ export default function VideoPratica({ video, rotulo }: { video: VideoLivre; rot
           muted
           playsInline
           preload="metadata"
+          poster="/images/poster-video.svg"
           aria-label={`Vídeo demonstrativo: ${video.descricao}`}
           className="h-full w-full object-cover"
         >
